@@ -10,12 +10,14 @@ import {
 } from "lucide-react";
 
 import questions from "../data/questions";
+import { saveQuizResult } from "../utils/quizStorage";
 
 function Quiz() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
+  const [resultSaved, setResultSaved] = useState(false);
 
   const question = questions[currentQuestion];
   const hasAnswered = selectedAnswer !== null;
@@ -36,6 +38,11 @@ function Quiz() {
       setSelectedAnswer(null);
     } else {
       setIsFinished(true);
+
+      if (!resultSaved) {
+        saveQuizResult(score, questions.length);
+        setResultSaved(true);
+      }
     }
   };
 
@@ -44,6 +51,7 @@ function Quiz() {
     setSelectedAnswer(null);
     setScore(0);
     setIsFinished(false);
+    setResultSaved(false);
   };
 
   const getOptionStyle = (index) => {
