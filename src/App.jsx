@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import Materials from "./pages/Materials";
 import CalculatorPage from "./pages/Calculator";
 import Quiz from "./pages/Quiz";
+import Results from "./pages/Results";
 
 function PlaceholderPage({ title }) {
   return (
@@ -27,10 +28,7 @@ function App() {
         <Route path="/kalkulator" element={<CalculatorPage />} />
 
         <Route path="/quiz" element={<Quiz />} />
-        <Route
-          path="/hasil"
-          element={<PlaceholderPage title="Hasil Belajar" />}
-        />
+        <Route path="/hasil" element={<Results />} />
       </Route>
     </Routes>
   );
